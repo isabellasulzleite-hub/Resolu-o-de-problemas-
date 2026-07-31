@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Integrador - 1º ano A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary-color: #0288d1;
+            --accent-color: #fbc02d;
+            --bg-color: #f8faf8;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --text-light: #607d8b;
+            --border-radius: 12px;
+            --shadow: 0 8px 24px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--accent-color);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(27, 94, 32, 0.85), rgba(46, 125, 50, 0.85)), 
+                        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1.5rem;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* CONTAINER GENERAL */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        /* DISCIPLINAS GRID */
+        .disciplinas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card-disciplina {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .card-disciplina:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-disciplina .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #e8f5e9;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .card-disciplina h3 {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        /* PROJETOS SECTION */
+        .projeto-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .projeto-header {
+            background: #e8f5e9;
+            padding: 1.8rem 2.5rem;
+            border-bottom: 2px solid #c8e6c9;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .projeto-header i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+
+        .projeto-header h3 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+        }
+
+        .projeto-body {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .projeto-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ETAPAS DE CONSTRUÇÃO */
+        .etapas-list {
+            list-style: none;
+            counter-reset: etapa-counter;
+        }
+
+        .etapas-list li {
+            position: relative;
+            padding-left: 3.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .etapas-list li::before {
+            counter-increment: etapa-counter;
+            content: counter(etapa-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 38px;
+            height: 38px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .etapas-list h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .importancia-box {
+            background: #f1f8e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.8rem;
+            border-radius: 0 10px 10px 0;
+            margin-top: 1.5rem;
+        }
+
+        .importancia-box h4 {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* GALERIA DE FOTOS DO PROJETO */
+        .projeto-galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            height: 220px;
+            background: #e0e0e0;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .galeria-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* FOOTER REQUERIDO */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        footer .school-info {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            color: #c8e6c9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Projeto Integrador</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#disciplinas">Disciplinas</a></li>
+                <li><a href="#terrario">Terrário</a></li>
+                <li><a href="#filtro">Filtro de Água</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Produto Final: Resolução de Problemas & Sustentabilidade</h1>
+            <p>Aplicação prática de conhecimentos interdisciplinares na construção de soluções ecológicas e tecnológicas.</p>
+            <div class="badge-container">
+                <span class="badge"><i class="fas fa-calculator"></i> Matemática</span>
+                <span class="badge"><i class="fas fa-flask"></i> Química & Tecnociência</span>
+                <span class="badge"><i class="fas fa-seedling"></i> Biologia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="container">
+
+        <!-- SEÇÃO DISCIPLINAS INTEGRADAS -->
+        <section id="disciplinas">
+            <div class="section-title">
+                <h2>Disciplinas Envolvidas</h2>
+            </div>
+            <div class="disciplinas-grid">
+                <div class="card-disciplina">
+                    <div class="icon-box">
+                        <i class="fas fa-square-root-variable"></i>
+                    </div>
+                    <h3>Matemática</h3>
+                    <p><strong>Resolução de Problemas:</strong> Cálculo de dimensões, proporções de materiais, volume e análise quantitativa necessária para o dimensionamento dos recipientes e camadas.</p>
+                </div>
+                <div class="card-disciplina" style="border-top-color: var(--secondary-color);">
+                    <div class="icon-box" style="background: #e1f5fe; color: var(--secondary-color);">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Química e Tecnociência</h3>
+                    <p>Análise dos processos de filtração física e adsorção química (carvão ativado), além da transformação de materiais reciclados em tecnologia social sustentável.</p>
+                </div>
+                <div class="card-disciplina" style="border-top-color: var(--primary-light);">
+                    <div class="icon-box">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Biologia</h3>
+                    <p><strong>Sustentabilidade em Ação:</strong> Compreensão dos ecossistemas fechados, ciclo do carbono e da água, fotossíntese e a importância da preservação dos recursos naturais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETO 1: TERRÁRIO -->
+        <section id="terrario">
+            <div class="projeto-card">
+                <div class="projeto-header">
+                    <i class="fas fa-globe-americas"></i>
+                    <div>
+                        <h3>Projeto 1: Terrário Fechado</h3>
+                        <p style="color: #4b6b4e; font-size: 0.95rem;">Modelagem de um Miniecossistema Autossustentável</p>
+                    </div>
+                </div>
+                <div class="projeto-body">
+                    <div>
+                        <h4 style="color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 1.2rem;">
+                            <i class="fas fa-tools"></i> Processo de Construção
+                        </h4>
+                        <ol class="etapas-list">
+                            <li>
+                                <h4>Camada de Drenagem</h4>
+                                <p>Deposição de pedras/cascalho no fundo do recipiente limpo para permitir o escoamento excessivo da água e evitar o apodrecimento das raízes.</p>
+                            </li>
+                            <li>
+                                <h4>Filtro de Carvão Ativado</h4>
+                                <p>Adição de uma fina camada de carvão ativado triturado para purificar o ar interno e conter o surgimento de fungos e odores.</p>
+                            </li>
+                            <li>
+                                <h4>Adição do Substrato</h4>
+                                <p>Colocação de solo fértil rico em matéria orgânica, preparado na medida exata para sustentação das plantas.</p>
+                            </li>
+                            <li>
+                                <h4>Plantio e Vedação</h4>
+                                <p>Inserção cuidadosa das plantas (suculentas/musgos), rega inicial controlada e vedação hermética do frasco.</p>
+                            </li>
+                        </ol>
+
+                        <div class="importancia-box">
+                            <h4><i class="fas fa-lightbulb"></i> Importância Científica e Ambiental</h4>
+                            <p>O terrário simula a Biosfera terrestre em escala reduzida. Demonstra na prática como o ciclo da água (evaporação, condensação e precipitação) e os ciclos de oxigênio e gás carbônico funcionam de forma autossustentável em um sistema fechado sem necessidade de intervenção externa constante.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 1.2rem;">
+                            <i class="fas fa-camera"></i> Registros do Experimento
+                        </h4>
+                        <div class="projeto-galeria">
+                            <div class="galeria-item">
+                                <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80" alt="Preparo das mudas e recipiente">
+                                <div class="galeria-caption">Mudas e recipiente de vidro</div>
+                            </div>
+                            <div class="galeria-item">
+                                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" alt="Montagem das camadas do terrário">
+                                <div class="galeria-caption">Camadas de solo e pedras</div>
+                            </div>
+                            <div class="galeria-item" style="grid-column: span 2; height: 250px;">
+                                <img src="https://images.unsplash.com/photo-1534710961216-75c88202f43e?auto=format&fit=crop&w=800&q=80" alt="Terrário pronto e selado">
+                                <div class="galeria-caption">Terrário montado em ecossistema fechado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETO 2: FILTRO DE ÁGUA -->
+        <section id="filtro">
+            <div class="projeto-card">
+                <div class="projeto-header" style="background: #e1f5fe; border-bottom-color: #b3e5fc;">
+                    <i class="fas fa-filter" style="color: var(--secondary-color);"></i>
+                    <div>
+                        <h3 style="color: #01579b;">Projeto 2: Filtro de Água Caseiro</h3>
+                        <p style="color: #0277bd; font-size: 0.95rem;">Tecnologia Social para Purificação Hídrica</p>
+                    </div>
+                </div>
+                <div class="projeto-body">
+                    <div>
+                        <h4 style="color: #01579b; font-size: 1.3rem; margin-bottom: 1.2rem;">
+                            <i class="fas fa-cogs"></i> Processo de Construção
+                        </h4>
+                        <ol class="etapas-list">
+                            <li>
+                                <h4>Estrutura Principal</h4>
+                                <p>Corte da base de uma garrafa PET transparente e posicionamento invertido para atuar como funil de filtração.</p>
+                            </li>
+                            <li>
+                                <h4>Barreira Ultrafina (Algodão)</h4>
+                                <p>Inserção de algodão no gargalo da garrafa para reter partículas sólidas em suspensão de menor dimensão.</p>
+                            </li>
+                            <li>
+                                <h4>Camadas Filtrantes Sequenciais</h4>
+                                <p>Disposição em ordem crescente de granulometria: carvão ativado triturado, areia fina, areia grossa e pedras/cascalho no topo.</p>
+                            </li>
+                            <li>
+                                <h4>Testes de Vazão e Filtração</h4>
+                                <p>Adição lenta de água turva no topo e coleta da água filtrada na base para verificação do nível de clarificação.</p>
+                            </li>
+                        </ol>
+
+                        <div class="importancia-box" style="background: #e1f5fe; border-left-color: var(--secondary-color);">
+                            <h4 style="color: #01579b;"><i class="fas fa-tint"></i> Importância Científica e Sanitária</h4>
+                            <p>Demonstra o funcionamento das Estações de Tratamento de Água (ETA). O filtro realiza etapas fundamentais de remoção física de impurezas (por areia e cascalho) e retenção química de toxinas e odores (pelo carvão ativado), destacando a relevância da tecnociência para o saneamento básico e acesso à água limpa.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="color: #01579b; font-size: 1.3rem; margin-bottom: 1.2rem;">
+                            <i class="fas fa-camera"></i> Registros do Experimento
+                        </h4>
+                        <div class="projeto-galeria">
+                            <div class="galeria-item">
+                                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Materiais do filtro de água">
+                                <div class="galeria-caption">Disposição dos materiais filtrantes</div>
+                            </div>
+                            <div class="galeria-item">
+                                <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?auto=format&fit=crop&w=600&q=80" alt="Processo de filtragem em camada">
+                                <div class="galeria-caption">Filtro em garrafa com camadas dispostas</div>
+                            </div>
+                            <div class="galeria-item" style="grid-column: span 2; height: 250px;">
+                                <img src="https://images.unsplash.com/photo-1527100673774-c689f76d084f?auto=format&fit=crop&w=800&q=80" alt="Coleta da água filtrada">
+                                <div class="galeria-caption">Resultado da purificação e clareamento da água</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- RODAPÉ SOLICITADO -->
+    <footer>
+        <p>turma 1º ano A Projeto Integrador - Colégio Estadual do Campo de Alto São João EFM/TI</p>
+        <div class="school-info">Produto Final das Disciplinas Integradas de Matemática, Química, Tecnociência e Biologia</div>
+    </footer>
+
+</body>
+</html>
